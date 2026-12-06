@@ -13,6 +13,12 @@ This project is a branded fork of [MojoLauncher](https://github.com/MojoLauncher
 - The APKs produced by GitHub Actions are debug builds intended for testing, not Play Store releases.
 - Minecraft game files are not bundled. Users must sign in with an eligible Microsoft account and obtain Minecraft through legitimate channels.
 
+## Download
+
+Download the latest Android APK from the [GitHub Releases page](https://github.com/bucketstarrrYT/BucketLauncher/releases). Choose **Bucket-Launcher-Android.apk** for the full build with the Java runtime bundled.
+
+Each successful push to the `v3_openjdk` branch automatically creates a prerelease containing the full-runtime APK. These are debug/testing builds, not Play Store releases.
+
 ## AdMob configuration
 
 For local/release builds, supply the publisher's AdMob IDs as Gradle project properties (never put private account credentials in source control):
