@@ -15,7 +15,7 @@ This project is a branded fork of [MojoLauncher](https://github.com/MojoLauncher
 
 ## Download
 
-Download the latest Android APK from the [GitHub Releases page](https://github.com/bucketstarrrYT/BucketLauncher/releases). Choose **Bucket-Launcher-Android.apk** for the full build with the Java runtime bundled.
+Download the latest Android APK from the [GitHub Releases page](https://github.com/bucketstarrrYT/BucketLauncher/releases). Choose **BucketLauncher.apk** for the full build with the Java runtime bundled.
 
 Each successful push to the `v3_openjdk` branch automatically creates a prerelease containing the full-runtime APK. These are debug/testing builds, not Play Store releases.
 
