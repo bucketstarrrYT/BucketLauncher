@@ -34,7 +34,7 @@
         android:hasFragileUserData="true"
         android:icon="@drawable/bucket_launcher_icon"
         android:isGame="true"
-        android:label="@string/app_short_name"
+        android:label="Bucket Launcher"
         android:process=":launcher"
         android:resizeableActivity="true"
         android:roundIcon="@drawable/bucket_launcher_icon"
@@ -56,7 +56,7 @@
         <activity
             android:name=".TestStorageActivity"
             android:exported="true"
-            android:label="@string/app_short_name"
+            android:label="Bucket Launcher"
             android:launchMode="singleTop">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
