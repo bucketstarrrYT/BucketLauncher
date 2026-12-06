@@ -7,9 +7,22 @@ This project is a branded fork of [MojoLauncher](https://github.com/MojoLauncher
 ## Project status
 
 - Android application; it does not produce a Windows EXE.
+- Minimum supported Android version: Android 7.0 (API 24).
+- AdMob banner integration uses Google's UMP consent flow. The repository defaults to Google's official test app/ad IDs; no production ads are served until the publisher supplies their own IDs.
 - The Android CI workflow builds a full APK (with bundled Java runtime) and a no-runtime APK.
 - The APKs produced by GitHub Actions are debug builds intended for testing, not Play Store releases.
 - Minecraft game files are not bundled. Users must sign in with an eligible Microsoft account and obtain Minecraft through legitimate channels.
+
+## AdMob configuration
+
+For local/release builds, supply the publisher's AdMob IDs as Gradle project properties (never put private account credentials in source control):
+
+```properties
+ADMOB_APP_ID=ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY
+ADMOB_BANNER_AD_UNIT_ID=ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ
+```
+
+The default IDs are Google's official test IDs. Keep test IDs during development and replace them only after the app is registered in AdMob and the publisher has configured privacy messages in the AdMob console. The app requests ads only when the UMP consent SDK reports that ad requests are permitted.
 
 ## Building
 
