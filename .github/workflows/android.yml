@@ -59,11 +59,11 @@ jobs:
       - name: Build Full APK (bundled Java runtime)
         run: |
           gradle :app_mojo:assembleFullDebug
-          mv app_mojo/build/outputs/apk/full/debug/app_mojo-full-debug.apk out/Bucket-Launcher-Android.apk
+          mv app_mojo/build/outputs/apk/full/debug/app_mojo-full-debug.apk out/BucketLauncher.apk
       - name: Build No-Runtime APK
         run: |
           gradle :app_mojo:assembleNoruntimeDebug
-          mv app_mojo/build/outputs/apk/noruntime/debug/app_mojo-noruntime-debug.apk out/Bucket-Launcher-No-Runtime.apk
+          mv app_mojo/build/outputs/apk/noruntime/debug/app_mojo-noruntime-debug.apk out/BucketLauncher-NoRuntime.apk
       - name: Build Nightly Release .apk
         if: github.repository_owner == 'MojoLauncher' && github.ref_name == 'v3_openjdk'
         run: |
@@ -71,18 +71,18 @@ jobs:
           mv app_mojo/build/outputs/apk/full/pubRelease/app_mojo-full-pubRelease.apk out/MojoLauncher-release.apk
       - name: Generate checksums
         run: |
-          md5sum out/Bucket-Launcher-Android.apk > out/Bucket-Launcher-Android.md5
-          md5sum out/Bucket-Launcher-No-Runtime.apk > out/Bucket-Launcher-No-Runtime.md5
+          md5sum out/BucketLauncher.apk > out/BucketLauncher.md5
+          md5sum out/BucketLauncher-NoRuntime.apk > out/BucketLauncher-NoRuntime.md5
       - name: Upload Full APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Bucket-Launcher-Android
-          path: out/Bucket-Launcher-Android.apk
+          path: out/BucketLauncher.apk
       - name: Upload No-Runtime APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Bucket-Launcher-No-Runtime
-          path: out/Bucket-Launcher-No-Runtime.apk
+          path: out/BucketLauncher-NoRuntime.apk
       - name: Publish APK on repository Releases page
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/v3_openjdk'
         uses: softprops/action-gh-release@v2
@@ -96,8 +96,8 @@ jobs:
             Full APK includes the Java runtime. Minimum Android version: Android 7.0 (API 24).
             Automated debug/testing build, not a Play Store release. Minecraft game files are not included.
           files: |
-            out/Bucket-Launcher-Android.apk
-            out/Bucket-Launcher-Android.md5
+            out/BucketLauncher.apk
+            out/BucketLauncher.md5
       - name: Upload AAB
         if: github.repository_owner == 'MojoLauncher' && github.ref_name == 'v3_openjdk'
         uses: actions/upload-artifact@v4
