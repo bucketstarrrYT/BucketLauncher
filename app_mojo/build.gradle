@@ -81,8 +81,8 @@ android {
         applicationId "git.artdeell.mjlaunch"
         minSdkVersion 24
         targetSdkVersion 36
-        manifestPlaceholders = [ADMOB_APP_ID: (project.findProperty('ADMOB_APP_ID') ?: 'ca-app-pub-3940256099942544~3347511713')]
-        resValue 'string', 'admob_banner_ad_unit_id', (project.findProperty('ADMOB_BANNER_AD_UNIT_ID') ?: 'ca-app-pub-3940256099942544/6300978111')
+        manifestPlaceholders = [ADMOB_APP_ID: (project.findProperty('ADMOB_APP_ID') ?: 'ca-app-pub-5572648937103999~9012119926')]
+        resValue 'string', 'admob_banner_ad_unit_id', (project.findProperty('ADMOB_BANNER_AD_UNIT_ID') ?: 'ca-app-pub-5572648937103999/5946313749')
         versionCode getDateSeconds()
         versionName getVersionName()
         multiDexEnabled false //important
